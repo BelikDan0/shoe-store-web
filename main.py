@@ -1,7 +1,10 @@
 import logging
+from pathlib import Path
 
 import uvicorn
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from src.controllers.products import router as products_router
 from src.controllers.auth import router as auth_router
@@ -12,6 +15,21 @@ app = FastAPI(
     title="File Processing API",
     description="API интернет-магазина",
     version="1.0.0",
+)
+
+IMAGES_DIR = Path(__file__).resolve().parent / "src" / "static" / "images"
+if IMAGES_DIR.exists():
+    app.mount("/images", StaticFiles(directory=str(IMAGES_DIR)), name="images")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 app.include_router(products_router)

@@ -1,0 +1,11 @@
+[project]
+name = "fastapi-example"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.168.4",
+    "passlib>=1.9.6",
+    "pymssql>=2.4.8",
+    "python-jose>=3.5.0",
+    "uvicorn>=0.58.0",
+]

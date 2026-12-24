@@ -1,0 +1,93 @@
+.product-card {
+  display: grid;
+  grid-template-columns: 160px 1fr 120px;
+  gap: 14px;
+  align-items: center;
+  border: 1px solid #cfcfcf;
+  border-radius: 6px;
+  padding: 12px;
+  background-color: #fff;
+  color: #222;
+}
+
+/* Подсветка по ТЗ: скидка > 15% */
+.product-card-big-discount {
+  background-color: #2E8B57;
+  border-color: #267347;
+  color: #fff;
+}
+
+/* Подсветка по ТЗ: нет на складе */
+.product-card-out-of-stock {
+  background-color: #d9f0ff;
+  border-color: #8cc9f0;
+  color: #111;
+}
+
+.product-card-photo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 110px;
+  background-color: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  padding: 4px;
+}
+
+.product-card-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.product-card-info {
+  text-align: left;
+  line-height: 1.45;
+  font-size: 14px;
+}
+
+.product-card-info p {
+  margin: 2px 0;
+}
+
+.product-card-title {
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.product-card-old-price {
+  color: #c62828;
+  text-decoration: line-through;
+}
+
+.product-card-new-price {
+  font-weight: 700;
+  color: #111;
+}
+
+.product-card-big-discount .product-card-old-price {
+  color: #ffd6d6;
+}
+
+.product-card-big-discount .product-card-new-price {
+  color: #fff;
+}
+
+.product-card-discount {
+  text-align: center;
+  border-left: 1px solid #e0e0e0;
+  padding-left: 10px;
+  font-size: 13px;
+}
+
+.product-card-big-discount .product-card-discount {
+  border-left-color: rgba(255, 255, 255, 0.35);
+}
+
+.product-card-discount-value {
+  font-size: 20px;
+  font-weight: 700;
+  margin-top: 4px;
+}

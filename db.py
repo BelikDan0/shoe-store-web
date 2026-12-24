@@ -1,8 +1,8 @@
 import pymssql
 
 def getConnection():
-  server = "127.0.0.1"
-  user = "test"
-  password = "12345"
+  server = "localhost"
+  user = "shoe_user"
+  password = "StrongPass_123!"
   conn = pymssql.connect(server, user, password, "shoeStore2")
   return conn
