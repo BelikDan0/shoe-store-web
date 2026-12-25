@@ -1,6 +1,6 @@
 .product-card {
   display: grid;
-  grid-template-columns: 160px 1fr 120px;
+  grid-template-columns: 160px 1fr 145px;
   gap: 14px;
   align-items: center;
   border: 1px solid #cfcfcf;
@@ -90,4 +90,49 @@
   font-size: 20px;
   font-weight: 700;
   margin-top: 4px;
+}
+
+.product-card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.product-card-actions button {
+  padding: 5px 8px;
+  font-size: 13px;
+}
+
+.btn-card-buy {
+  background-color: #2E8B57;
+  border-color: #267347;
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn-card-buy:hover:not(:disabled) {
+  background-color: #267347;
+}
+
+.product-card-big-discount .btn-card-buy {
+  background-color: #fff;
+  border-color: #fff;
+  color: #1d5e3a;
+}
+
+.btn-card-edit {
+  background-color: #fff;
+  border-color: #bbb;
+  color: #222;
+}
+
+.btn-card-delete {
+  background-color: #fdecea;
+  border-color: #f5c2c0;
+  color: #b71c1c;
+}
+
+.btn-card-delete:hover:not(:disabled) {
+  background-color: #fadbd8;
 }

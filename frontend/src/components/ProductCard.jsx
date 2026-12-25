@@ -2,7 +2,14 @@ import { useEffect, useState } from 'react'
 import './ProductCard.css'
 import placeholder from '../assets/picture.png'
 
-export default function ProductCard({ product }) {
+export default function ProductCard({
+  product,
+  isAdmin,
+  showBuy,
+  onEdit,
+  onDelete,
+  onBuy,
+}) {
   const {
     category,
     name,
@@ -75,6 +82,30 @@ export default function ProductCard({ product }) {
       <div className="product-card-discount">
         <p>Действующая скидка</p>
         <p className="product-card-discount-value">{numDiscount}%</p>
+
+        {isAdmin && (
+          <div className="product-card-actions">
+            <button type="button" className="btn-card-edit" onClick={() => onEdit(product)}>
+              Изменить
+            </button>
+            <button type="button" className="btn-card-delete" onClick={() => onDelete(product)}>
+              Удалить
+            </button>
+          </div>
+        )}
+
+        {showBuy && (
+          <div className="product-card-actions">
+            <button
+              type="button"
+              className="btn-card-buy"
+              disabled={outOfStock}
+              onClick={() => onBuy(product)}
+            >
+              {outOfStock ? 'Нет в наличии' : 'Купить'}
+            </button>
+          </div>
+        )}
       </div>
     </div>
   )

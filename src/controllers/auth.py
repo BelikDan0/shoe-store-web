@@ -2,7 +2,7 @@ from datetime import datetime, timedelta, timezone
 import hmac
 
 import bcrypt
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, Depends, Header, HTTPException, status
 from jose import JWTError, jwt
 from pydantic import BaseModel
 
@@ -25,6 +25,7 @@ class LoginRequest(BaseModel):
 
 
 class LoginResponse(BaseModel):
+    id: int
     surname: str
     name: str
     patronymic: str | None = None
@@ -41,7 +42,7 @@ def verify_password(plain_password: str, stored_password: str) -> bool:
             )
         except ValueError:
             return False
-    # Временная поддержка незахешированных паролей из исходного бэкапа shoeStore2
+    # Поддержка незахешированных паролей из исходного бэкапа shoeStore2
     return hmac.compare_digest(plain_password, stored_password)
 
 
@@ -61,7 +62,7 @@ def check_pass(body: LoginRequest) -> LoginResponse:
         with conn.cursor(as_dict=True) as cursor:
             cursor.execute(
                 """
-                SELECT u.login, u.pass, u.surname, u.name, u.patronymic, r.name AS role
+                SELECT u.id, u.login, u.pass, u.surname, u.name, u.patronymic, r.name AS role
                 FROM [users.] u
                 JOIN roles r ON r.id = u.role_id
                 WHERE u.login = %s
@@ -77,6 +78,7 @@ def check_pass(body: LoginRequest) -> LoginResponse:
             )
 
         return LoginResponse(
+            id=user["id"],
             surname=(user["surname"] or "").strip(),
             name=(user["name"] or "").strip(),
             patronymic=user["patronymic"].strip() if user["patronymic"] else None,
@@ -113,7 +115,7 @@ def check_token(token: str):
         with conn.cursor(as_dict=True) as cursor:
             cursor.execute(
                 """
-                SELECT u.login, u.surname, u.name, u.patronymic, r.name AS role
+                SELECT u.id, u.login, u.surname, u.name, u.patronymic, r.name AS role
                 FROM [users.] u
                 JOIN roles r ON r.id = u.role_id
                 WHERE u.login = %s
@@ -134,3 +136,22 @@ def check_token(token: str):
         return user
     finally:
         conn.close()
+
+
+def get_current_user(authorization: str | None = Header(default=None)):
+    if not authorization or not authorization.startswith("Bearer "):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Требуется авторизация.",
+        )
+    token = authorization.removeprefix("Bearer ").strip()
+    return check_token(token)
+
+
+def require_admin(user: dict = Depends(get_current_user)):
+    if user.get("role") != "Администратор":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Доступ разрешён только администратору.",
+        )
+    return user
